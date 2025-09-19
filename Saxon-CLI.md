@@ -38,9 +38,11 @@ You should also provide a variable with a path to your
 export XTRIPLES=$(realpath .)
 ```
 
-There are different usages.
+## 3 Ways to Use `xtriples-micro`
 
-## XTriples Configuration as Source
+There are 3 different ways to use `xtriples-micro`:
+
+### 1. XTriples Configuration as Source
 
 The straight forward usage is applying the `xtriples-micro` XSLT on an
 XTriples configuration file as source.
@@ -54,7 +56,7 @@ elements in the configuration file. This usage is compatible with the
 reference implementation. We use it in [CI/CD
 Pipelines](CI-CD-Pipelines).
 
-## XML as Source; XTriples configuration by Parameter
+### 2. XML as Source; XTriples configuration by Parameter
 
 [`xsl/extract.xsl`](xsl/extract.xsl) extracts
 from an XML document given as source by applying a configuration
@@ -68,7 +70,7 @@ This is the only transformation that makes sense deploying on a micro
 service.
 
 
-## XTriples configuration as Source; XML as parameter
+### 3. XTriples configuration as Source; XML as parameter
 
 [`xsl/extract-doc-param.xsl`](xsl/extract-doc-param.xsl) takes a
 configuration as source document and applies it to an XML document
