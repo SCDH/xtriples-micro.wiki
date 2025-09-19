@@ -1,4 +1,4 @@
-# Welcome to the `xtriples-micro` wiki!
+**Welcome to the `xtriples-micro` wiki!**
 
 ## Getting Started
 
