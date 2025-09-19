@@ -14,8 +14,9 @@ package of `xtriples-micro`**. This way is the clean way, because we
 can only get a version of `xtriples-micro`, that has undergone the
 software release cycle of development, testing and releasing. Cloning
 the repo, could get us the code in some undefined inter-release state,
-which can be contain bugs.[^1] Adding it as a git sub-module is considered an
-antipattern. Downstream projects should depend on a release.
+which can be contain bugs.[^1] Adding it as a git sub-module is
+considered an anti-pattern. Downstream projects should depend on a
+release.
 
 Also note, that you should **never** add the downloaded tools to the
 project's git/commit history! Only the configuration, telling which
@@ -490,4 +491,4 @@ build:
 # Footnotes
 
 [^1]: Cloing `xtriples-micro` and using its tooling environment should
-only be used for playing around with it and for development.
+	only be used for playing around with it and for development.
