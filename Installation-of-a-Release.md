@@ -50,8 +50,7 @@ tree . -a
 │   └── ci                       # CI/CD sub-pipelines
 │       ├── build.yaml
 │       ├── production.yaml
-│       ├── staging.yaml
-│       └── testing.yaml
+│       └── staging.yaml
 ├── .gitlab-ci.yml               # Main CI/CD pipeline
 ├── …
 ├── resources                    # resources (or tooling) contains the technical resources for the edition

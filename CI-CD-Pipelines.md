@@ -62,8 +62,8 @@ tooling:
 
 #### Validation
 
-There's only one job `.gitlab-ci.yml`, that is run on every push:
-validation of the TEI-XML source files. This job generates a human
+There's only other job in `.gitlab-ci.yml` that is run on every push
+validates the TEI-XML source files. This job generates a human
 readable validation report and lists of the non-well-formed and
 invalid files in the repository. These lists are important for all
 optional downstream jobs, which are only run on valid files.
@@ -116,3 +116,77 @@ build:
     INITIAL_PIPELINE_ID: $CI_PIPELINE_ID
   when: manual
 ```
+
+The sub-pipeline in `.gitlab/ci/build.yaml` looks like this:
+
+```yaml
+dataset:
+  stage: build
+  image: $JAVA_DOCKER_IMAGE
+  needs:
+    - pipeline: $INITIAL_PIPELINE_ID
+      job: tooling
+    - pipeline: $INITIAL_PIPELINE_ID
+      job: validate
+  before_script:
+    - cd $TOOLING
+    - ls -l target/bin
+    - apk update
+    - apk add libc6-compat # required for running native executables in alpine
+  script:
+    - target/bin/ant.sh -propertyfile ci-prod.properties tei-dist
+    - target/bin/ant.sh -propertyfile ci-prod.properties html-dist
+    - target/bin/ant.sh -propertyfile ci-prod.properties knowledge-graph
+    - target/bin/ant.sh -propertyfile ci-prod.properties solr
+    - target/bin/ant.sh -propertyfile ci-prod.properties labels
+  artifacts:
+    paths:
+      - dist
+      - graph/knowledge-graph.n3
+      - graph/knowledge-graph.json
+      - solr/merged.json
+      - labels
+      - validation-report/report.html
+      - validation-report/non-wellformed.txt
+      - validation-report/bad-files.txt
+    expire_in: 1 day
+
+
+staging:
+  stage: deploy
+  trigger:
+    include: .gitlab/ci/staging.yaml
+    strategy: depend
+  variables:
+    BUILD_PIPELINE_ID: $CI_PIPELINE_ID
+  when: manual
+
+    
+production:
+  stage: deploy
+  trigger:
+    include: .gitlab/ci/production.yaml
+    strategy: depend
+  variables:
+    BUILD_PIPELINE_ID: $CI_PIPELINE_ID
+  when: manual
+```
+
+The job `dataset` is the workhorse of the whole pipeline. Again, it
+needs the tooling from the `tooling` job of the initial pipeline and
+also needs the lists of invalid files from the validation job. You
+can see several Ant runs in the `scripts` section; targets are
+`tei-dist`, `html-dist`, `knowledge-graph`, `solr`, `labels`.
+
+As you can guess, `knowledge-graph` is the Ant target for extracting
+the RDF-based knowledge graph from the editions TEI files using
+`xtriples-micro`.
+
+The two other jobs, `staging` and `production`, take the generated
+datasets and first deploy them to the staging environment, which is a
+duplicate of the productive systems. Only if this was successful, the
+datasets are deployed to the productive systems.
+
+Productive systems include web servers (gitlab pages) for the TEI
+sources and HTML derivates, web APIs (DTS, TextAPI), access to the
+knowledge graph, a Solr search engine.
