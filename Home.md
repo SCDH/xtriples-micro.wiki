@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-- [Installation of a Release](installation_of_a_release)
+- [Installation of a Release](installation-of-a-release)
 
 ## Writing XTriples configurations
 
