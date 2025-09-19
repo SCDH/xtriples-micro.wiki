@@ -1,15 +1,27 @@
-# Installation as Dependency
+# Installation of a Release
 
-For use in a CI/CD pipeline of an edition (or other XML-based data
-project), we recommend using
+For using `xtriples-micro` in a CI/CD pipeline of an edition (or other
+XML-based data project), we recommend using
 [Tooling](https://github.com/scdh/tooling). It provides a fully
 reproducible, extensible and adaptable environment for downloading and
 setting up XML and RDF tools from remote sources. It can download
 `xtriples-micro` and install it as a dependency.
 
-Note, that you should never add the downloaded tools to the project's
-git/commit history. Only the configuration, telling which tool
-versions to use, is to be added to the history.
+Please note, that the following instruction does not use the Tooling
+environment configured in the `xtriples-micro` project. Instead, we
+tell the Tooling environment of the edition, to get us the **released
+package of `xtriples-micro`**. This way is the clean way, because we
+can only get a version of `xtriples-micro`, that has undergone the
+software release cycle of development, testing and releasing. Cloning
+the repo, could get us the code in some undefined inter-release state,
+which can be contain bugs.[^1: Cloing `xtriples-micro` and using its
+tooling environment should only be used for playing around with it and
+for development.] Adding it as a git sub-module is considered an
+antipattern. Downstream projects should depend on a release.
+
+Also note, that you should **never** add the downloaded tools to the
+project's git/commit history! Only the configuration, telling which
+tool versions to use, is to be added to the history.
 
 ## Directory structure
 
@@ -172,15 +184,6 @@ target/dependencies/xtriples
 
 2 directories, 13 files
 ```
-
-Please note, that we are not using the Tooling environment configured
-in the `xtriples-micro` project. Instead, we tell the Tooling
-environment of the edition, to get us the **released package of
-`xtriples-micro`**. This way is the clean way, because we can only get
-a version of `xtriples-micro`, that has undergone the software release
-cycle of development, testing and releasing. Cloning the repo, could
-get us the code in some undefined inter-release state, which can be
-contain bugs.
 
 
 ## Installing additional Tools
