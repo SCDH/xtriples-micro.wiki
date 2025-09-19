@@ -6,7 +6,9 @@ pipeline.
 
 ### gitlab
 
-Here's how the CI/CD pipelines at SCDH Münster look like.
+Here's how the CI/CD pipelines at SCDH Münster look like. The
+directory structure is shown
+[here](https://github.com/SCDH/xtriples-micro/wiki/Installation-of-a-Release#directory-structure).
 
 #### Setup and Tooling
 
@@ -134,11 +136,11 @@ dataset:
     - apk update
     - apk add libc6-compat # required for running native executables in alpine
   script:
-    - target/bin/ant.sh -propertyfile ci-prod.properties tei-dist
-    - target/bin/ant.sh -propertyfile ci-prod.properties html-dist
-    - target/bin/ant.sh -propertyfile ci-prod.properties knowledge-graph
-    - target/bin/ant.sh -propertyfile ci-prod.properties solr
-    - target/bin/ant.sh -propertyfile ci-prod.properties labels
+    - $ANT_CMD -propertyfile ci-prod.properties tei-dist
+    - $ANT_CMD -propertyfile ci-prod.properties html-dist
+    - $ANT_CMD -propertyfile ci-prod.properties knowledge-graph
+    - $ANT_CMD -propertyfile ci-prod.properties solr
+    - $ANT_CMD -propertyfile ci-prod.properties labels
   artifacts:
     paths:
       - dist
