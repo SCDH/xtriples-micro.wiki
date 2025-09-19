@@ -46,12 +46,13 @@ The straight forward usage is applying the `xtriples-micro` XSLT on an
 XTriples configuration file as source.
 
 ```shell
-$XSLT -xsl:$XTRIPLES/xsl/extract-collection.xsl -s:PATH_TO_MY_XTRIPLES_CONFIG.xml
+$XSLT -xsl:$XTRIPLES/xsl/extract-collection.xsl -s:CONFIGURATION.xml
 ```
 
 Which XML documents are extracted is determined by the `<collection>`
-elements in the configuration file. This usage compatible with the
-reference implementation.
+elements in the configuration file. This usage is compatible with the
+reference implementation. We use it in [CI/CD
+Pipelines](CI-CD-Pipelines).
 
 ## XML as Source; XTriples configuration by Parameter
 
@@ -59,18 +60,8 @@ reference implementation.
 from an XML document given as source by applying a configuration
 passed in via the stylesheet parameter `config-uri`.
 
-
 ```shell
-$XSLT -xsl:$XTRIPLES/xsl/extract.xsl -s:test/gods/1.xml config-uri=$(realpath test/gods/configuration.xml)
-```
-
-The output should look like this:
-
-```ntriples
-<https://xtriples.lod.academy/examples/gods/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person>  .
-<https://xtriples.lod.academy/examples/gods/1> <http://www.w3.org/2000/01/rdf-schema#label> "Aphrodite"@en  .
-<https://xtriples.lod.academy/examples/gods/1> <http://www.w3.org/2000/01/rdf-schema#label> "Ἀφροδίτη"@gr  .
-<https://xtriples.lod.academy/examples/gods/1> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <http://en.wikipedia.org/wiki/Aphrodite>  .
+$XSLT -xsl:$XTRIPLES/xsl/extract.xsl -s:DOCUMENT.xml config-uri=CONFIGURATION.xml
 ```
 
 This is the only transformation that makes sense deploying on a micro
@@ -84,6 +75,6 @@ configuration as source document and applies it to an XML document
 referenced by the `source-uri` stylesheet parameter.
 
 ```shell
-$XSLT -xsl:$XTRIPLES/xsl/extract-param-doc.xsl -s:test/gods/configuration.xml source-uri=$(realpath test/gods/1.xml)
+$XSLT -xsl:$XTRIPLES/xsl/extract-param-doc.xsl -s:CONFIGURATION.xml source-uri=DOCUMENT.xml
 ```
 
