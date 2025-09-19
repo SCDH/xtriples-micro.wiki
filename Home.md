@@ -3,6 +3,7 @@
 ## Getting Started
 
 - [Installation of a Release](installation-of-a-release)
+- [Installation of the Oxygen framework](installation-of-the-oxygen-framework)
 
 ## Writing XTriples configurations
 
