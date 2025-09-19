@@ -22,6 +22,6 @@
 
 ## Running XTriples
 
-- [Saxon CLI](saxon_cli)
+- [Saxon CLI](Saxon-CLI)
 - [Ant](ant)
 - [CI/CD Pipelines](CI-CD-Pipelines)
