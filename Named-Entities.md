@@ -4,8 +4,11 @@ Linking named entities is a common aspect of digital scholarly
 editions. It's very common, to encode persons, places, organizations
 or events mentioned or circumscribed in a text by means of
 `<persName>`, `<placeName>` etc. or by `<rs>` and to link them either
-directly to authority files like LOC NAF or GND or indirectly via a
-local register file (personography, place-ography, etc.).
+directly to authority files like [LOC
+NAF](https://id.loc.gov/authorities/names.html) or
+[GND](https://www.dnb.de/DE/Professionell/Standardisierung/GND/gnd_node.html)
+or indirectly via a local register file (personography, place-ography,
+etc.).
 
 With XTriples, adding this kind of entity linking to the extracted
 knowledge graph is straight forward.
