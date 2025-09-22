@@ -143,9 +143,10 @@ Note, that we include the vocabularies from `common.xml`.
 
 Let's discuss the configuration in detail.
 
-First let's look at the collection. The configuration is [located]()
-in `resources/graph/places.xml` while the projects registry of places
-is in `places.xml`. So we say `<collection
+First let's look at the collection. The configuration is
+[located](Installation-of-a-Release#directory-structure) in
+`resources/graph/places.xml` while the projects registry of places is
+in `places.xml`. So we say `<collection
 uri="../..?select=[Pp]lace*.xml">` in order to extract from
 `places.xml` two parent directories above our XTriples configuration
 file. The regular expression `[Pp]` is just there for catching upper
@@ -194,3 +195,8 @@ language, if there is one. Things only get complicated here, since the
 name literal is not directly atttributed to the place resource, but
 indirectly through a `crm:E44_Place_Appellation`, which we treat
 through a bnode here.
+
+Now, it's up to you, to further translate the description in the TEI
+registries to RDF triples. The example also make clear, that the
+free-text description often contains knowledge, the representation of
+which in RDF would be desirable.
