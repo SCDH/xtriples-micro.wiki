@@ -2,9 +2,10 @@
 
 For using `xtriples-micro` in a CI/CD pipeline of an edition (or other
 XML-based data project), we recommend using
-[Tooling](https://github.com/scdh/tooling). It provides a fully
-reproducible, extensible and adaptable environment for downloading and
-setting up XML and RDF tools from remote sources. It can download
+[Tooling](https://github.com/scdh/tooling). (For alternatives see
+[other toolings](#other-toolings).) It provides a fully reproducible,
+extensible and adaptable environment for downloading and setting up
+XML and RDF tools from remote sources. It can download
 `xtriples-micro` and install it as a dependency.
 
 Please note, that the following instruction does not use the Tooling
