@@ -1,11 +1,25 @@
 # Named Entities
 
+Linking named entities is a common aspect of digital scholarly
+editions. It's very common, to encode persons, places, organizations
+or events mentioned or circumscribed in a text by means of
+`<persName>`, `<placeName>` etc. or by `<rs>` and to link them either
+directly to authority files like LOC NAF or GND or indirectly via a
+local register file (personography, place-ography, etc.).
+
+With XTriples, adding this kind of entity linking to the extracted
+knowledge graph is straight forward.
+
 ## Linked Entities
 
-```xml
+Imagine a TEI document, where places and periphrasis of places are
+linked to places from the project's registry of places.
 
+```xml
+  bla bla <rs type="place" ref="plc:Darayya">...</rs> and <persName ref="plc:gillaq-Damascus">...</persName> ...
 ```
 
+Here's what we want from this in our knowledge graph:
 
 ```turtle
 <document> crm:P67_refers_to
@@ -13,6 +27,8 @@
     edplace:gillaq-Damascus .
 ```
 
+We get it with the configuration below, which is run on every TEI
+encoded text in the project.
 
 ```xml
 <?xml-model uri="https://xtriples.lod.academy/xtriples.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
