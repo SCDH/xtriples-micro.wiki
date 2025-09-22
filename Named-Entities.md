@@ -2,6 +2,59 @@
 
 ## Linked Entities
 
+```xml
+
+```
+
+
+```turtle
+<document> crm:P67_refers_to
+    edplace:Darayya ,
+    edplace:gillaq-Damascus .
+```
+
+
+```xml
+<?xml-model uri="https://xtriples.lod.academy/xtriples.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<!-- XTriples configuration for extracting RDF triples from the poems in Diwan -->
+<xtriples>
+    <configuration>
+        <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="common.xml" xpointer="vocabs"/>
+        <triples>
+            <!-- other triples about the document
+               ...
+            -->
+
+            <!-- all placeName elements -->
+            <statement>
+                <subject>/base-uri(.)</subject>
+                <predicate prefix="crm">P67_refers_to</predicate>
+                <object prefix="edent" type="uri">/TEI/text//(placeName | rs[type = 'place'])/@ref ! tokenize(.) !
+                    replace(., '^[^:]+:', 'place#')</object>
+            </statement>
+            <!-- similar for persons and events  -->
+
+        </triples>
+    </configuration>
+    <collection uri="../..?select=*.tei.xml">
+    </collection>
+</xtriples>
+```
+
+Note, that the vocabularies (prefixes) are included from `common.xml`.
+
+This part of the configuration is straight forward. It's a nice
+example, for generating multiple statements with the same subject und
+predicate, but with varying objects. These objects are made up from
+the IDREFs in `ref` attributes of `<placeName>` elements.
+
+Probably, you will want to replace the fabrication of the subject URI,
+which currently contains the absolute path on the local machine.
+
+Note, that this may result in duplicate triples, because the same
+entity may be linked several times in the same document.
+
+
 
 ## Central Registries
 
@@ -11,23 +64,23 @@ Your registry file with places may look like this:
 <?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:scdh="http://scdh.wwu.de/oxygen#ALEA" xml:lang="en">
     <teiHeader>
-	    <!-- ... -->
+        <!-- ... -->
     </teiHeader>
     <text>
         <body xml:lang="en">
             <div>
                 <head>Places</head>
                 <listPlace>
-				    <!-- ... -->
+                    <!-- ... -->
                     <place xml:id="Darayya">
                         <placeName>Dārayyā</placeName>
                         <desc>a village near Damascus</desc>
-						<idno type="locnaf" xml:base="http://id.loc.gov/authorities/names/">nr93005092</idno>
+                        <idno type="locnaf" xml:base="http://id.loc.gov/authorities/names/">nr93005092</idno>
                         <listBibl>
                             <bibl corresp="bibl:YaqutBuldan"><biblScope>2:431-432</biblScope></bibl>
                         </listBibl>
                     </place>
-				    <!-- ... -->
+                    <!-- ... -->
                     <place xml:id="gillaq-Damascus">
                         <placeName>Ǧillaq</placeName>
                         <placeName xml:lang="ar">جِلَّق</placeName>
@@ -37,11 +90,11 @@ Your registry file with places may look like this:
                             <bibl corresp="bibl:YaqutBuldan"><biblScope>2:154-155</biblScope></bibl>
                         </listBibl>
                     </place>
-					<!-- ... -->
-				</listPlace>
-			</div>
-		</body>
-	</text>
+                    <!-- ... -->
+                </listPlace>
+            </div>
+        </body>
+    </text>
 </TEI>
 ```
 
@@ -49,23 +102,23 @@ Let's first have a look at the desired output:
 
 ```ttl
 edplc:Darayya
-	a crm:E53_Place ;
-	owl:sameAs <http://id.loc.gov/authorities/names/nr93005092> ;
-	crm:P87_id_identified_by [
-		rdf:value "Dārayyā"@en ;
-		a crm:E44_Place_Appellation
-		] .
+    a crm:E53_Place ;
+    owl:sameAs <http://id.loc.gov/authorities/names/nr93005092> ;
+    crm:P87_id_identified_by [
+        rdf:value "Dārayyā"@en ;
+        a crm:E44_Place_Appellation
+        ] .
 
 edplc:gillaq-Damascus
-	a crm:E53_Place ;
-	crm:P87_is_identified_by [
-		rdf:value "Ǧillaq"@en ;
-		a crm:E44_Place_Appellation
-		] ,
-		[
-		rdf:value "جِلَّق"@ar ;
-		a crm:E44_Place_Appellation
-		] .
+    a crm:E53_Place ;
+    crm:P87_is_identified_by [
+        rdf:value "Ǧillaq"@en ;
+        a crm:E44_Place_Appellation
+        ] ,
+        [
+        rdf:value "جِلَّق"@ar ;
+        a crm:E44_Place_Appellation
+        ] .
 ```
 
 
@@ -91,41 +144,41 @@ You get that from the following XTriples configuration:
                 <object type="uri">/(let $idno := idno[normalize-space(.) ne '???'][$repeatIndex]
                     return concat($idno/@xml:base, $idno/text()))</object>
             </statement>
-			<!-- english name -->
-			<statement>
+            <!-- english name -->
+            <statement>
                 <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'en'])</condition>
                 <subject prefix="edplc">/@xml:id</subject>
                 <predicate prefix="crm">P87_is_identified_by</predicate>
                 <object type="bnode">/concat('placename-en-', @xml:id)</object>
             </statement>
-			<statement>
+            <statement>
                 <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'en'])</condition>
                 <subject type="bnode">/concat('placename-en-', @xml:id)</subject>
                 <predicate prefix="rdf">value</predicate>
                 <object type="literal" lang="en">/(persName[ancestor-or-self::*/@xml:lang =
                     'de'])[1] => normalize-space()</object>
             </statement>
-			<statement>
+            <statement>
                 <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'en'])</condition>
                 <subject type="bnode">/concat('placename-en-', @xml:id)</subject>
                 <predicate prefix="rdf">type</predicate>
                 <object type="uri" prefix="crm">E44_Place_Appellation</object>
             </statement>
-			<!-- arabic name -->
-			<statement>
+            <!-- arabic name -->
+            <statement>
                 <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'ar'])</condition>
                 <subject prefix="edplc">/@xml:id</subject>
                 <predicate prefix="crm">P87_is_identified_by</predicate>
                 <object type="bnode">/concat('placename-ar-', @xml:id)</object>
             </statement>
-			<statement>
+            <statement>
                 <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'ar'])</condition>
                 <subject type="bnode">/concat('placename-ar-', @xml:id)</subject>
                 <predicate prefix="rdf">value</predicate>
                 <object type="literal" lang="ar">/(persName[ancestor-or-self::*/@xml:lang =
                     'de'])[1] => normalize-space()</object>
             </statement>
-			<statement>
+            <statement>
                 <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'ar'])</condition>
                 <subject type="bnode">/concat('placename-ar-', @xml:id)</subject>
                 <predicate prefix="rdf">type</predicate>
