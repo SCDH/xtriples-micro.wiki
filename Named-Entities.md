@@ -1,1 +1,196 @@
 # Named Entities
+
+## Linked Entities
+
+
+## Central Registries
+
+Your registry file with places may look like this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:scdh="http://scdh.wwu.de/oxygen#ALEA" xml:lang="en">
+    <teiHeader>
+	    <!-- ... -->
+    </teiHeader>
+    <text>
+        <body xml:lang="en">
+            <div>
+                <head>Places</head>
+                <listPlace>
+				    <!-- ... -->
+                    <place xml:id="Darayya">
+                        <placeName>Dārayyā</placeName>
+                        <desc>a village near Damascus</desc>
+						<idno type="locnaf" xml:base="http://id.loc.gov/authorities/names/">nr93005092</idno>
+                        <listBibl>
+                            <bibl corresp="bibl:YaqutBuldan"><biblScope>2:431-432</biblScope></bibl>
+                        </listBibl>
+                    </place>
+				    <!-- ... -->
+                    <place xml:id="gillaq-Damascus">
+                        <placeName>Ǧillaq</placeName>
+                        <placeName xml:lang="ar">جِلَّق</placeName>
+                        <desc>Ǧillaq or Ǧilliq is a suburb of Damascus. In poetry it serves also as
+                            a toponym of Damascus.</desc>
+                        <listBibl>
+                            <bibl corresp="bibl:YaqutBuldan"><biblScope>2:154-155</biblScope></bibl>
+                        </listBibl>
+                    </place>
+					<!-- ... -->
+				</listPlace>
+			</div>
+		</body>
+	</text>
+</TEI>
+```
+
+Let's first have a look at the desired output:
+
+```ttl
+edplc:Darayya
+	a crm:E53_Place ;
+	owl:sameAs <http://id.loc.gov/authorities/names/nr93005092> ;
+	crm:P87_id_identified_by [
+		rdf:value "Dārayyā"@en ;
+		a crm:E44_Place_Appellation
+		] .
+
+edplc:gillaq-Damascus
+	a crm:E53_Place ;
+	crm:P87_is_identified_by [
+		rdf:value "Ǧillaq"@en ;
+		a crm:E44_Place_Appellation
+		] ,
+		[
+		rdf:value "جِلَّق"@ar ;
+		a crm:E44_Place_Appellation
+		] .
+```
+
+
+You get that from the following XTriples configuration:
+
+```xml
+<?xml-model uri="https://xtriples.lod.academy/xtriples.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<!-- XTriples configuration for extracting RDF from TEI place registry -->
+<xtriples>
+    <configuration>
+        <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="common.xml" xpointer="vocabs"/>
+        <triples>
+            <statement>
+                <subject prefix="edplc">/@xml:id</subject>
+                <predicate prefix="rdf">type</predicate>
+                <object prefix="crm" type="uri">E53_Place</object>
+            </statement>
+            <!-- linking authority files -->
+            <!-- <idno xml:base="URI">IDENTIFIER</idno> -->
+            <statement repeat="/count(idno[normalize-space(.) ne '???' and @xml:base])">
+                <subject prefix="edplc">/@xml:id</subject>
+                <predicate prefix="owl">sameAs</predicate>
+                <object type="uri">/(let $idno := idno[normalize-space(.) ne '???'][$repeatIndex]
+                    return concat($idno/@xml:base, $idno/text()))</object>
+            </statement>
+			<!-- english name -->
+			<statement>
+                <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'en'])</condition>
+                <subject prefix="edplc">/@xml:id</subject>
+                <predicate prefix="crm">P87_is_identified_by</predicate>
+                <object type="bnode">/concat('placename-en-', @xml:id)</object>
+            </statement>
+			<statement>
+                <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'en'])</condition>
+                <subject type="bnode">/concat('placename-en-', @xml:id)</subject>
+                <predicate prefix="rdf">value</predicate>
+                <object type="literal" lang="en">/(persName[ancestor-or-self::*/@xml:lang =
+                    'de'])[1] => normalize-space()</object>
+            </statement>
+			<statement>
+                <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'en'])</condition>
+                <subject type="bnode">/concat('placename-en-', @xml:id)</subject>
+                <predicate prefix="rdf">type</predicate>
+                <object type="uri" prefix="crm">E44_Place_Appellation</object>
+            </statement>
+			<!-- arabic name -->
+			<statement>
+                <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'ar'])</condition>
+                <subject prefix="edplc">/@xml:id</subject>
+                <predicate prefix="crm">P87_is_identified_by</predicate>
+                <object type="bnode">/concat('placename-ar-', @xml:id)</object>
+            </statement>
+			<statement>
+                <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'ar'])</condition>
+                <subject type="bnode">/concat('placename-ar-', @xml:id)</subject>
+                <predicate prefix="rdf">value</predicate>
+                <object type="literal" lang="ar">/(persName[ancestor-or-self::*/@xml:lang =
+                    'de'])[1] => normalize-space()</object>
+            </statement>
+			<statement>
+                <condition>/exists(persName/ancestor-or-self::*[@xml:lang = 'ar'])</condition>
+                <subject type="bnode">/concat('placename-ar-', @xml:id)</subject>
+                <predicate prefix="rdf">type</predicate>
+                <object type="uri" prefix="crm">E44_Place_Appellation</object>
+            </statement>
+        </triples>
+    </configuration>
+    <collection uri="../..?select=[Pp]lace*.xml">
+        <resource uri="{/TEI/text//listPlace/place[@xml:id and not(ancestor::place)]}"/>
+    </collection>
+</xtriples>
+```
+
+Note, that we include the vocabularies from `common.xml`.
+
+Let's discuss the configuration in detail.
+
+First let's look at the collection. The configuration is [located]()
+in `resources/graph/places.xml` while the projects registry of places
+is in `places.xml`. So we say `<collection
+uri="../..?select=[Pp]lace*.xml">` in order to extract from
+`places.xml` two parent directories above our XTriples configuration
+file. The regular expression `[Pp]` is just there for catching upper
+case file names as well as lower case file names; the star `*` is
+there for catching `places.xml` als well as `place.xml`.
+
+Obviously, a registry of places contains multiple places and we want
+to extract information for all of them. So we do not take the registry
+document as one single resource, but extract the same set of triples
+for every place in the registry. Thus, we say `<resource
+uri="{/TEI/text//listPlace/place}"/>`. To be more precise, we only
+want those places, that have an identifier; we thus say: `<resource
+uri="{/TEI/text//listPlace/place[@xml:id]}"/>`. Furthermore, we
+exclude nested places, which may be rare, but may be present; thus we
+add an other constraint to the XPath predicate: ``<resource
+uri="{/TEI/text//listPlace/place[@xml:id and
+not(ancestor::place]}"/>`.
+
+Now, let's look at the extracted triples:
+
+All triples have the same subject: `/@xml:id`. That is, the XML
+Identifier makes the special part of the place resource's URI, which
+takes `edplc` prefix, i.e.,
+`https://scdh.zivgitlabpages.uni-muenster.de/hees-alea/edition-ibn-nubatah/#place`.
+
+The first statement says, that such a resource is `a crm:E53_Place`.
+
+The second `<statement>` element is responsible for linking to
+resources from authority files. The element may result in multiple RDF
+statements, since it has a `repeat` attribute: Thus, we get a
+statement for every `<idno>` nested in a `<place>` resource. The
+`[normalize-space(.) ne '???' and @xml:base]` predicate is only there
+for ruling out bad data, where the `xml:base` attribute is missing
+from the `<idno>` or its contents is the `???` place holder.
+
+The subject of all the resulting statements is the URI of the place
+again, the predicate is `owl:sameAs` and the object resource URI is
+made up from the `<idno>` element being iterated over. In the object,
+we again rule out the same bad `<idno>` elements as in the `repeat`
+attribute of the statement, otherwise the index (`$repeatIndex`) might
+point to a bad `<idno>`.
+
+The subsequent statements add a name (label/title) to the place
+resource, in fact a name in German language and a name in Arabic
+language, if there is one. Things only get complicated here, since the
+name literal is not directly atttributed to the place resource, but
+indirectly through a `crm:E44_Place_Appellation`, which we treat
+through a bnode here.
