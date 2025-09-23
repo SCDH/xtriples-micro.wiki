@@ -19,7 +19,7 @@ Imagine a TEI document, where places and periphrasis of places are
 linked to places from the project's registry of places.
 
 ```xml
-  bla bla <rs type="place" ref="plc:Darayya">...</rs> and <persName ref="plc:gillaq-Damascus">...</persName> ...
+  bla bla <rs type="place" ref="plc:Darayya">...</rs> and <placeName ref="plc:gillaq-Damascus">...</placeName> ...
 ```
 
 Here's what we want from this in our knowledge graph:
