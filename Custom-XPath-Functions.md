@@ -7,9 +7,11 @@ but can write and use our custom function library.
 ## Writing a Function Library
 
 `xtriples-micro` evaluates the XPath expressions in an XTriples
-configuration with `<xsl:evaluate>`. For making a custom function
-known to the processor when evaluating an XPath expression from
-`<xsl:evaluate>`, it has to be declared visible; cf. the [XSLT 3.0
+configuration [dynamically with
+`<xsl:evaluate>`](https://www.w3.org/TR/xslt-30/#dynamic-xpath). For
+making a custom function known to the processor when evaluating dynamic
+XPath expressions, it has to be declared visible;
+cf. the [XSLT 3.0
 Specs](https://www.w3.org/TR/xslt-30/#evaluate-static-context):
 
 > Function signatures:
@@ -74,3 +76,14 @@ This is the most straight forward solution. But please note, that
 there is also a *static* stylesheet parameter called `libraries`, that
 you can try to use for loading additional libraries, see
 [https://github.com/SCDH/xtriples-micro/blob/main/xsl/extract-collection.xsl#L16](https://github.com/SCDH/xtriples-micro/blob/main/xsl/extract-collection.xsl#L16).
+
+Using the function in an XTriples configurtation just requires binding
+the `utils` namespace prefix to the
+`https://edition-ibn-nubatah.arabistik.uni-muenster.de/textapi/utils/`
+namespace name in the `<vocabularies>` section:
+
+```xml
+<vocabulary prefix="utils" uri="https://edition-ibn-nubatah.arabistik.uni-muenster.de/textapi/utils/"/>
+```
+
+`utils:diwan-code(...)` can then be used in the XPath expressions.
