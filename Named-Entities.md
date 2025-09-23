@@ -68,11 +68,13 @@ example, for generating multiple statements with the same subject und
 predicate, but with varying objects. These objects are made up from
 the IDREFs in `ref` attributes of `<placeName>` elements.
 
-Probably, you will want to replace the fabrication of the subject URI,
-which currently contains the absolute path on the local machine.
+Probably, you will want to replace the fabrication of the subject URI
+`<document>`, which currently contains the absolute path on the local
+machine. You may also want to replace the FRBR/LRM manifestation,
+which your TEI document is, with the work it is a manifestation of.
 
-Note, that this may result in duplicate triples, because the same
-entity may be linked several times in the same document.
+Note, that this configuration may result in duplicate triples, because
+the same entity may be linked several times in the same document.
 
 
 
