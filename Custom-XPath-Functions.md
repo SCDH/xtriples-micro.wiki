@@ -70,3 +70,7 @@ the new function library:
 </xsl:stylesheet>
 ```
 
+This is the most straight forward solution. But please note, that
+there is also a *static* stylesheet parameter called `libraries`, that
+you can try to use for loading additional libraries, see
+[https://github.com/SCDH/xtriples-micro/blob/main/xsl/extract-collection.xsl#L16](https://github.com/SCDH/xtriples-micro/blob/main/xsl/extract-collection.xsl#L16).
