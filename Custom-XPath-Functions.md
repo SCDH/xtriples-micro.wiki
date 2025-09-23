@@ -51,7 +51,7 @@ used in an XTriples configuration.
 </xsl:stylesheet>
 ```
 
-## Using a Function Library
+## Loading a Function Library
 
 Of cource, the function library has to be loaded into the XSLT
 processor. This can be achieved by not using `xtriples-micro`
@@ -76,6 +76,8 @@ This is the most straight forward solution. But please note, that
 there is also a *static* stylesheet parameter called `libraries`, that
 you can try to use for loading additional libraries, see
 [https://github.com/SCDH/xtriples-micro/blob/main/xsl/extract-collection.xsl#L16](https://github.com/SCDH/xtriples-micro/blob/main/xsl/extract-collection.xsl#L16).
+
+## Using a Function Library
 
 Using the function in an XTriples configurtation just requires binding
 the `utils` namespace prefix to the
