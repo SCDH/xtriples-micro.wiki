@@ -60,7 +60,8 @@ encoded text in the project.
 </xtriples>
 ```
 
-Note, that the vocabularies (prefixes) are included from `common.xml`.
+Note, that the vocabularies (prefixes) are
+[included](Including-from-Other-Configurations) from `common.xml`.
 
 This part of the configuration is straight forward. It's a nice
 example, for generating multiple statements with the same subject und
@@ -141,7 +142,9 @@ edplc:gillaq-Damascus
 ```
 
 
-You get that from the following XTriples configuration:
+You get that from the following XTriples configuration, where
+`vocabularies` are again [included from
+elsewhere](Including-from-Other-Configurations).
 
 ```xml
 <?xml-model uri="https://xtriples.lod.academy/xtriples.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
