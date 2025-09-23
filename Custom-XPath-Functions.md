@@ -29,14 +29,6 @@ used in an XTriples configuration.
     xpath-default-namespace="http://www.tei-c.org/ns/1.0" exclude-result-prefixes="#all"
     version="3.0">
 
-    <xsl:param name="extract-recension-location"
-        select="resolve-uri('../target/dependencies/seed-tei-transformations/xsl/projects/alea/tei/extract-recension.xsl', static-base-uri())"/>
-
-    <xsl:param name="diwan-code-re" as="xs:string"
-        select="'^([A-Z]*)([a-z]+)([1-9][0-9]*)([a-z]*)$'"/>
-
-    <xsl:param name="project-slug" as="xs:string" select="'edition-ibn-nubatah'"/>
-
     <!-- make a work identifier for diwan from a given listWit element -->
     <xsl:function name="utils:diwan-code" as="xs:string" visibility="public">
         <xsl:param name="listWit" as="element(listWit)"/>
