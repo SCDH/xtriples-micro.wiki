@@ -10,10 +10,11 @@
 - [My First XTriples](My-First-XTriples)
 - [Namespaces](namespaces)
 - [BNodes](bnodes)
-- [Custom XPath functions](Custom-XPath-Functions)
 - [Type Annotations](type-annotations)
 - [Language Annotations](language-annotations)
 - [Collections](collections)
+- [Custom XPath functions](Custom-XPath-Functions)
+- [Including from Other Configurations](Including-from-other-Configurations]
 
 ## Extracting Triples from TEI
 
