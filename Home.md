@@ -14,7 +14,7 @@
 - [Language Annotations](language-annotations)
 - [Collections](collections)
 - [Custom XPath functions](Custom-XPath-Functions)
-- [Including from Other Configurations](Including-from-other-Configurations]
+- [Including from Other Configurations](Including-from-Other-Configurations)
 
 ## Extracting Triples from TEI
 
