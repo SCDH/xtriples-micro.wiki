@@ -25,6 +25,9 @@ linked to places from the project's registry of places.
 Here's what we want from this in our knowledge graph:
 
 ```turtle
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix edplc: <https://scdh.zivgitlabpages.uni-muenster.de/hees-alea/edition-ibn-nubatah/place#> .
+
 <document> crm:P67_refers_to
     edplace:Darayya ,
     edplace:gillaq-Damascus .
@@ -123,6 +126,11 @@ Your registry file with places may look like this:
 Let's first have a look at the desired output:
 
 ```ttl
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix edplc: <https://scdh.zivgitlabpages.uni-muenster.de/hees-alea/edition-ibn-nubatah/place#> .
+
 edplc:Darayya
     a crm:E53_Place ;
     owl:sameAs <http://id.loc.gov/authorities/names/nr93005092> ;
