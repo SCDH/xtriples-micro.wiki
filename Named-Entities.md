@@ -29,8 +29,7 @@ Here's what we want from this in our knowledge graph:
 @prefix edplc: <https://scdh.zivgitlabpages.uni-muenster.de/hees-alea/edition-ibn-nubatah/place#> .
 
 <document> crm:P67_refers_to
-    edplace:Darayya ,
-    edplace:gillaq-Damascus .
+    edplce:gillaq-Damascus .
 ```
 
 We get it with the configuration below, which is run on every TEI
