@@ -65,15 +65,22 @@ encoded text in the project.
 Note, that the vocabularies (prefixes) are
 [included](Including-from-Other-Configurations) from `common.xml`.
 
-This part of the configuration is straight forward. It's a nice
-example, for generating multiple statements with the same subject und
-predicate, but with varying objects. These objects are made up from
-the IDREFs in `ref` attributes of `<placeName>` elements.
+The `<statement>` part of the configuration is straight forward. It's
+a nice example for generating multiple statements with the same
+subject and predicate, but with varying objects. These objects are
+made up from the IDREFs in `ref` attributes of `<placeName>`
+elements. Note, that this configuration may result in duplicate
+triples, because the same entity may be linked several times in the
+same document. Once read with a RDF tool like [Jena
+RIOT](https://github.com/SCDH/xtriples-micro/wiki/Installation-of-a-Release#apache-jena-riot),
+the duplicates will disappear. So this extraction is not suitable for
+keeping track of the frequency or density of a reference.
 
-Probably, you will want to replace the fabrication of the subject URI
+
+Probably, you want to replace the fabrication of the subject URI
 `<document>`, which currently contains the absolute path on the local
-machine. This involves conceptional questions: Is the referrence to
-the place a feature of the work, the expression, or the manifestation?
+machine. This involves conceptional questions: Is the reference to the
+place a feature of the work, the expression, or the manifestation?
 It's up to you to model this according to your project's needs and
 according to open ontologies. (Cf. [FRBRized
 Metadata](frbrized-metadata).) Either is possible: The domain of
@@ -83,9 +90,6 @@ is a
 which again is a superclass of LRM F1 (Work), F2 (Expression) or F3
 (Expression) (via
 [`crm:E73_Information_Object`](https://ontome.net/class/67/namespace/188)).
-
-Note, that this configuration may result in duplicate triples, because
-the same entity may be linked several times in the same document.
 
 
 
