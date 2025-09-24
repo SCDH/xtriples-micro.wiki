@@ -87,7 +87,7 @@ Metadata](frbrized-metadata).) Either is possible: The domain of
 [`crm:P67_refers_to`](https://ontome.net/property/58/namespace/188#summary)
 is a
 [`crm:E89_Propositional_Object`](https://ontome.net/class/81/namespace/188),
-which again is a superclass of LRM F1 (Work), F2 (Expression) or F3
+which again is a superclass of LRMoo F1 (Work), F2 (Expression) or F3
 (Expression) (via
 [`crm:E73_Information_Object`](https://ontome.net/class/67/namespace/188)).
 
