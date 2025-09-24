@@ -69,13 +69,7 @@ The `<statement>` part of the configuration is straight forward. It's
 a nice example for generating multiple statements with the same
 subject and predicate, but with varying objects. These objects are
 made up from the IDREFs in `ref` attributes of `<placeName>`
-elements. Note, that this configuration may result in duplicate
-triples, because the same entity may be linked several times in the
-same document. Once read with a RDF tool like [Jena
-RIOT](https://github.com/SCDH/xtriples-micro/wiki/Installation-of-a-Release#apache-jena-riot),
-the duplicates will disappear. So this extraction is not suitable for
-keeping track of the frequency or density of a reference.
-
+elements.
 
 Probably, you want to replace the fabrication of the subject URI
 `<document>`, which currently contains the absolute path on the local
@@ -91,6 +85,24 @@ which again is a superclass of LRMoo F1 (Work), F2 (Expression) or F3
 (Expression) (via
 [`crm:E73_Information_Object`](https://ontome.net/class/67/namespace/188)).
 
+Note, that this configuration may result in duplicate triples, because
+the same entity may be linked several times in the same document. Once
+read with a RDF tool like [Jena
+RIOT](https://github.com/SCDH/xtriples-micro/wiki/Installation-of-a-Release#apache-jena-riot),
+the duplicates will disappear. So this extraction is not suitable for
+keeping track of the frequency or density of a reference. If you want
+to keep track on frequency, you could restructure the subject: Instead
+of the whole document (work, expression, or manifestation), let a
+*passage* of the document be the subject. The LINCS project suggests
+the formalization of a [text passage as annotation
+source](https://lincsproject.ca/docs/explore-lod/understand-lincs-data/application-profiles-main/sources-metadata),
+which is also a `crm:E73_Information_Object` and which is suggested to
+be aligned with a `oa:SpecificResource` from
+[WADM](https://www.w3.org/TR/annotation-model/#specific-resources). For
+extracting such passages with XTriples, one would first unnest all
+passages (`<placeName>` and `<rs type="place">` elements by means of
+`collection/resource/@uri` in a separate configuration file. A similar
+technique is explained for the central registries in the next section.
 
 
 ## Central Registries
