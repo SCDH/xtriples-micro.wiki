@@ -72,8 +72,17 @@ the IDREFs in `ref` attributes of `<placeName>` elements.
 
 Probably, you will want to replace the fabrication of the subject URI
 `<document>`, which currently contains the absolute path on the local
-machine. You may also want to replace the FRBR/LRM manifestation,
-which your TEI document is, with the work it is a manifestation of.
+machine. This involves conceptional questions: Is the referrence to
+the place a feature of the work, the expression, or the manifestation?
+It's up to you to model this according to your project's needs and
+according to open ontologies. (Cf. [FRBRized
+Metadata](frbrized-metadata).) Either is possible: The domain of
+[`crm:P67_refers_to`](https://ontome.net/property/58/namespace/188#summary)
+is a
+[`crm:E89_Propositional_Object`](https://ontome.net/class/81/namespace/188),
+which again is a superclass of LRM F1 (Work), F2 (Expression) or F3
+(Expression) (via
+(`crm:E73_Information_Object`)[https://ontome.net/class/67/namespace/188]).
 
 Note, that this configuration may result in duplicate triples, because
 the same entity may be linked several times in the same document.
