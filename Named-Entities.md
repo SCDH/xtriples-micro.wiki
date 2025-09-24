@@ -82,7 +82,7 @@ is a
 [`crm:E89_Propositional_Object`](https://ontome.net/class/81/namespace/188),
 which again is a superclass of LRM F1 (Work), F2 (Expression) or F3
 (Expression) (via
-(`crm:E73_Information_Object`)[https://ontome.net/class/67/namespace/188]).
+[`crm:E73_Information_Object`](https://ontome.net/class/67/namespace/188)).
 
 Note, that this configuration may result in duplicate triples, because
 the same entity may be linked several times in the same document.
