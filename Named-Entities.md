@@ -73,10 +73,10 @@ elements.
 
 Probably, you want to replace the fabrication of the subject URI
 `<document>`, which currently contains the absolute path on the local
-machine. This involves conceptional questions: Is the reference to the
-place a feature of the work, the expression, or the manifestation?
-It's up to you to model this according to your project's needs and
-according to open ontologies. (Cf. [FRBRized
+machine. The subject URI involves conceptional questions: Is the
+reference to the place a feature of the work, the expression, or the
+manifestation?  It's up to you to decide this according to your
+project's needs and according to open ontologies. (Cf. [FRBRized
 Metadata](frbrized-metadata).) Either is possible: The domain of
 [`crm:P67_refers_to`](https://ontome.net/property/58/namespace/188#summary)
 is a
