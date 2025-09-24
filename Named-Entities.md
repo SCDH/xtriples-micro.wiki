@@ -91,18 +91,19 @@ read with a RDF tool like [Jena
 RIOT](https://github.com/SCDH/xtriples-micro/wiki/Installation-of-a-Release#apache-jena-riot),
 the duplicates will disappear. So this extraction is not suitable for
 keeping track of the frequency or density of a reference. If you want
-to keep track on frequency, you could restructure the subject: Instead
-of the whole document (work, expression, or manifestation), let a
-*passage* of the document be the subject. The LINCS project suggests
-the formalization of a [text passage as annotation
+to track frequency, you could restructure the subject: Instead of the
+whole document (work, expression, or manifestation), let a *passage*
+of the document be the subject. The LINCS project suggests the
+formalization of a [text passage as annotation
 source](https://lincsproject.ca/docs/explore-lod/understand-lincs-data/application-profiles-main/sources-metadata),
 which is also a `crm:E73_Information_Object` and which is suggested to
 be aligned with a `oa:SpecificResource` from
 [WADM](https://www.w3.org/TR/annotation-model/#specific-resources). For
 extracting such passages with XTriples, one would first unnest all
 passages (`<placeName>` and `<rs type="place">` elements by means of
-`collection/resource/@uri` in a separate configuration file. A similar
-technique is explained for the central registries in the next section.
+`xtriples/collection/resource/@uri` and thus a separate configuration
+file. A similar technique is explained for the central registries in
+the next section.
 
 
 ## Central Registries
